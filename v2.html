@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Babapoom — Baked Fresh Daily</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:        #FBF5EC;
+      --cream-mid:    #F3EAD8;
+      --peach:        #E8916A;
+      --peach-light:  #FAEAD9;
+      --terra:        #C45E3A;
+      --brown-dark:   #261306;
+      --brown-mid:    #6B3A1F;
+      --brown-faint:  rgba(38, 19, 6, 0.07);
+      --sage:         #8EA888;
+      --white:        #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--brown-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 200;
+      padding: 1.1rem 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(251, 245, 236, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: box-shadow 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: var(--brown-dark);
+      text-decoration: none;
+    }
+
+    .nav-logo em {
+      font-style: italic;
+      color: var(--peach);
+    }
+
+    .nav-center {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-center a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brown-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-center a:hover { color: var(--peach); }
+
+    .nav-cta {
+      background: var(--brown-dark);
+      color: var(--white);
+      padding: 0.6rem 1.5rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--peach);
+      transform: translateY(-1px);
+    }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      min-height: 100vh;
+      padding-top: 5rem;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 4rem 5rem 5.5rem;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--peach-light);
+      border: 1px solid rgba(232, 145, 106, 0.3);
+      color: var(--brown-mid);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 2.2rem;
+      width: fit-content;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      background: var(--peach);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .hero-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(3.2rem, 5.5vw, 6rem);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--brown-dark);
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--peach);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--brown-mid);
+      max-width: 40ch;
+      margin-bottom: 2.8rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 4rem;
+    }
+
+    .btn-dark {
+      background: var(--brown-dark);
+      color: var(--white);
+      padding: 0.9rem 2.2rem;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-dark:hover {
+      background: var(--terra);
+      transform: translateY(-2px);
+    }
+
+    .btn-text {
+      color: var(--brown-mid);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s;
+    }
+
+    .btn-text::after {
+      content: '→';
+      transition: transform 0.2s;
+    }
+
+    .btn-text:hover {
+      color: var(--peach);
+    }
+
+    .btn-text:hover::after { transform: translateX(3px); }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--brown-faint);
+    }
+
+    .stat-val {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1;
+    }
+
+    .stat-lbl {
+      font-size: 0.73rem;
+      color: var(--brown-mid);
+      font-weight: 400;
+      margin-top: 0.25rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-visual {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-tag {
+      position: absolute;
+      bottom: 2.2rem;
+      left: 2rem;
+      background: rgba(251, 245, 236, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 1.1rem 1.4rem;
+      border-radius: 14px;
+      box-shadow: 0 4px 24px rgba(38, 19, 6, 0.12);
+    }
+
+    .hero-tag-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--peach);
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-tag-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+    }
+
+    .hero-tag-price {
+      font-size: 0.8rem;
+      color: var(--brown-mid);
+      margin-top: 0.15rem;
+    }
+
+    /* ─── TICKER ──────────────────────────────────────────── */
+    .ticker {
+      background: var(--peach);
+      padding: 0.85rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      animation: ticker-scroll 28s linear infinite;
+    }
+
+    .ticker-item {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--white);
+      padding: 0 2.5rem;
+    }
+
+    .ticker-sep {
+      color: rgba(255, 255, 255, 0.45);
+      padding: 0;
+    }
+
+    @keyframes ticker-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION LABEL ───────────────────────────────────── */
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--peach);
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    /* ─── MENU ────────────────────────────────────────────── */
+    .menu-section {
+      padding: 7rem 5.5rem;
+    }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+    }
+
+    .menu-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.4rem, 4vw, 4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--brown-dark);
+    }
+
+    .menu-headline em {
+      font-style: italic;
+      color: var(--peach);
+      display: block;
+    }
+
+    .menu-link {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--brown-mid);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding-bottom: 0.15rem;
+      border-bottom: 1px solid var(--brown-mid);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .menu-link:hover {
+      color: var(--peach);
+      border-color: var(--peach);
+    }
+
+    .menu-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.5rem;
+      height: 560px;
+    }
+
+    .menu-featured {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.35s;
+    }
+
+    .menu-featured:hover { transform: scale(1.015); }
+
+    .menu-featured img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .menu-featured:hover img { transform: scale(1.04); }
+
+    .menu-sub {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .menu-card:hover { transform: scale(1.025); }
+
+    .menu-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .menu-card:hover img { transform: scale(1.06); }
+
+    .card-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.4rem;
+      background: linear-gradient(to top, rgba(38, 19, 6, 0.82) 0%, transparent 100%);
+      color: var(--white);
+    }
+
+    .card-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      line-height: 1.2;
+    }
+
+    .card-note {
+      font-size: 0.78rem;
+      opacity: 0.75;
+    }
+
+    .card-price {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      background: var(--peach);
+      color: var(--white);
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    /* ─── ABOUT ───────────────────────────────────────────── */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .about-visual {
+      position: relative;
+      overflow: hidden;
+      min-height: 65vh;
+    }
+
+    .about-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-text {
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 5rem;
+    }
+
+    .about-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.9rem, 3vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--brown-dark);
+      margin-bottom: 1.8rem;
+    }
+
+    .about-body {
+      font-size: 0.97rem;
+      line-height: 1.8;
+      color: var(--brown-mid);
+      margin-bottom: 1rem;
+    }
+
+    .pullquote {
+      border-left: 3px solid var(--peach);
+      padding: 0.6rem 1.5rem;
+      margin: 2rem 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--brown-dark);
+      line-height: 1.55;
+    }
+
+    /* ─── PROCESS ─────────────────────────────────────────── */
+    .process {
+      background: var(--brown-dark);
+      color: var(--white);
+      padding: 7rem 5.5rem;
+    }
+
+    .process-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 5rem;
+      align-items: end;
+    }
+
+    .process-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+
+    .process-headline em {
+      font-style: italic;
+      color: var(--peach);
+    }
+
+    .process-intro {
+      font-size: 0.97rem;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.55);
+      max-width: 44ch;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .process-step {
+      padding: 2.5rem 2rem 2.5rem 0;
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      padding-left: 2rem;
+    }
+
+    .process-step:first-child { border-left: none; padding-left: 0; }
+
+    .step-number {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 4.5rem;
+      font-weight: 900;
+      color: rgba(232, 145, 106, 0.15);
+      line-height: 1;
+      margin-bottom: 1.2rem;
+    }
+
+    .step-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+
+    .step-desc {
+      font-size: 0.83rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* ─── TESTIMONIALS ────────────────────────────────────── */
+    .testimonials {
+      padding: 7rem 5.5rem;
+      background: var(--peach-light);
+    }
+
+    .testimonials-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+    }
+
+    .testimonials-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--brown-dark);
+    }
+
+    .reviews-count {
+      font-size: 0.83rem;
+      color: var(--brown-mid);
+    }
+
+    .reviews-count span {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--peach);
+      display: block;
+      line-height: 1;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .t-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 16px;
+      transition: transform 0.3s;
+    }
+
+    .t-card:hover { transform: translateY(-4px); }
+
+    .t-stars {
+      color: var(--peach);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .t-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--brown-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .t-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .t-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .t-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .t-name {
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--brown-dark);
+    }
+
+    .t-tag {
+      font-size: 0.73rem;
+      color: var(--brown-mid);
+    }
+
+    /* ─── CTA / VISIT ─────────────────────────────────────── */
+    .visit {
+      position: relative;
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .visit-img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .visit-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .visit-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(38, 19, 6, 0.88) 0%,
+        rgba(38, 19, 6, 0.6) 55%,
+        rgba(38, 19, 6, 0.2) 100%
+      );
+    }
+
+    .visit-content {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 5.5rem;
+      max-width: 620px;
+    }
+
+    .visit-eyebrow { color: var(--peach); }
+
+    .visit-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .visit-headline em {
+      font-style: italic;
+      color: var(--peach);
+    }
+
+    .visit-sub {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 2.8rem;
+      max-width: 40ch;
+    }
+
+    .visit-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-cream {
+      background: var(--cream);
+      color: var(--brown-dark);
+      padding: 0.9rem 2.2rem;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .btn-cream:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      color: var(--white);
+      padding: 0.9rem 2.2rem;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .visit-info {
+      display: flex;
+      gap: 3rem;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .info-item-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 0.35rem;
+    }
+
+    .info-item-val {
+      font-size: 0.9rem;
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--brown-dark);
+      padding: 5rem 5.5rem 2.5rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 2rem;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.025em;
+      display: block;
+      margin-bottom: 1rem;
+      text-decoration: none;
+    }
+
+    .footer-logo em {
+      font-style: italic;
+      color: var(--peach);
+    }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.45);
+      max-width: 28ch;
+      margin-bottom: 2rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.75rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--peach);
+      color: var(--peach);
+    }
+
+    .footer-col h5 {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 1.4rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-col a {
+      font-size: 0.83rem;
+      color: rgba(255, 255, 255, 0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--peach); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 0.77rem;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .footer-love {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.77rem;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* ─── SCROLL ANIMATIONS ───────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up.delay-1 { transition-delay: 0.1s; }
+    .fade-up.delay-2 { transition-delay: 0.2s; }
+    .fade-up.delay-3 { transition-delay: 0.3s; }
+    .fade-up.delay-4 { transition-delay: 0.4s; }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 960px) {
+      nav { padding: 1rem 1.8rem; }
+      .nav-center { display: none; }
+
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-text { padding: 3rem 2rem; }
+      .hero-visual { height: 55vw; min-height: 300px; }
+      .hero-stats { gap: 1.5rem; }
+
+      .menu-section { padding: 4rem 2rem; }
+      .menu-layout { grid-template-columns: 1fr; height: auto; gap: 1rem; }
+      .menu-featured { height: 340px; }
+      .menu-sub { grid-template-columns: 1fr 1fr; height: 400px; }
+
+      .about { grid-template-columns: 1fr; }
+      .about-visual { height: 55vw; min-height: 300px; }
+      .about-text { padding: 3.5rem 2rem; }
+
+      .process { padding: 4rem 2rem; }
+      .process-head { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+      .process-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .process-step { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; }
+      .process-step:nth-child(1), .process-step:nth-child(2) { border-top: none; }
+
+      .testimonials { padding: 4rem 2rem; }
+      .testimonials-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+
+      .visit-content { padding: 4rem 2rem; max-width: 100%; }
+      .visit-info { gap: 2rem; flex-wrap: wrap; }
+
+      footer { padding: 4rem 2rem 2rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (max-width: 540px) {
+      .menu-sub { grid-template-columns: 1fr 1fr; height: 280px; }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="site-nav">
+    <a href="#" class="nav-logo">Baba<em>poom</em></a>
+    <ul class="nav-center">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#visit">Visit Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#order" class="nav-cta">Order Now</a>
+  </nav>
+
+  <!-- ─── HERO ──────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Baked fresh every morning from 3am</div>
+
+      <h1 class="hero-headline">
+        Where every<br>loaf tells a<br><em>story.</em>
+      </h1>
+
+      <p class="hero-sub">
+        Handcrafted breads and pastries made with slow fermentation, heritage grains, and the kind of patience that can't be rushed.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#order" class="btn-dark">Order for Pickup</a>
+        <a href="#menu" class="btn-text">Explore the menu</a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="stat-val">18+</div>
+          <div class="stat-lbl">Varieties daily</div>
+        </div>
+        <div>
+          <div class="stat-val">3am</div>
+          <div class="stat-lbl">We start baking</div>
+        </div>
+        <div>
+          <div class="stat-val">100%</div>
+          <div class="stat-lbl">Natural ingredients</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img
+        src="https://picsum.photos/seed/artisanbreadloaf/900/1100"
+        alt="Freshly baked artisan sourdough"
+        loading="eager"
+      >
+      <div class="hero-tag">
+        <div class="hero-tag-label">Today's Feature</div>
+        <div class="hero-tag-name">Country Sourdough</div>
+        <div class="hero-tag-price">Heritage wheat · $9.50</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TICKER ────────────────────────────────────────────── -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">Freshly Baked Daily</span>
+      <span class="ticker-item ticker-sep">✦</span>
+      <span class="ticker-item">No Preservatives Ever</span>
+      <span class="ticker-item ticker-sep">✦</span>
+      <span class="ticker-item">Stone-Ground Heritage Flour</span>
+      <span class="ticker-item ticker-sep">✦</span>
+      <span class="ticker-item">Slow Cold Fermented</span>
+      <span class="ticker-item ticker-sep">✦</span>
+      <span class="ticker-item">Shaped by Hand</span>
+      <span class="ticker-item ticker-sep">✦</span>
+      <span class="ticker-item">Open Daily · 7am – 6pm</span>
+      <span class="ticker-item ticker-sep">✦</span>
+      <span class="ticker-item">Freshly Baked Daily</span>
+      <span class="ticker-item ticker-sep">✦</span>
+      <span class="ticker-item">No Preservatives Ever</span>
+      <span class="ticker-item ticker-sep">✦</span>
+      <span class="ticker-item">Stone-Ground Heritage Flour</span>
+      <span class="ticker-item ticker-sep">✦</span>
+      <span class="ticker-item">Slow Cold Fermented</span>
+      <span class="ticker-item ticker-sep">✦</span>
+      <span class="ticker-item">Shaped by Hand</span>
+      <span class="ticker-item ticker-sep">✦</span>
+      <span class="ticker-item">Open Daily · 7am – 6pm</span>
+      <span class="ticker-item ticker-sep">✦</span>
+    </div>
+  </div>
+
+  <!-- ─── MENU ──────────────────────────────────────────────── -->
+  <section class="menu-section" id="menu">
+    <div class="menu-header fade-up">
+      <div>
+        <span class="eyebrow">From Our Oven</span>
+        <h2 class="menu-headline">
+          Daily bakes,
+          <em>crafted with care.</em>
+        </h2>
+      </div>
+      <a href="#" class="menu-link">See full menu ↗</a>
+    </div>
+
+    <div class="menu-layout fade-up delay-1">
+      <!-- Featured large card -->
+      <div class="menu-featured">
+        <img
+          src="https://picsum.photos/seed/sourdoughrustic/700/900"
+          alt="Classic Sourdough Loaf"
+        >
+        <div class="card-price">$9.50</div>
+        <div class="card-overlay">
+          <div class="card-name">Classic Country Sourdough</div>
+          <div class="card-note">Slow-fermented 24 hours · crisp crust, open crumb</div>
+        </div>
+      </div>
+
+      <!-- 2×2 sub-grid -->
+      <div class="menu-sub">
+        <div class="menu-card">
+          <img
+            src="https://picsum.photos/seed/goldencroissant/500/400"
+            alt="Butter Croissant"
+          >
+          <div class="card-price">$4.80</div>
+          <div class="card-overlay">
+            <div class="card-name">Butter Croissant</div>
+            <div class="card-note">72-hour laminated</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <img
+            src="https://picsum.photos/seed/cinnamonpastry/500/400"
+            alt="Cinnamon Swirl"
+          >
+          <div class="card-price">$5.20</div>
+          <div class="card-overlay">
+            <div class="card-name">Cinnamon Swirl</div>
+            <div class="card-note">Cream cheese glaze</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <img
+            src="https://picsum.photos/seed/darkryebread/500/400"
+            alt="Dark Rye Loaf"
+          >
+          <div class="card-price">$8.00</div>
+          <div class="card-overlay">
+            <div class="card-name">Dark Rye Loaf</div>
+            <div class="card-note">Deeply flavored, dense</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <img
+            src="https://picsum.photos/seed/fruitdanishpastry/500/400"
+            alt="Seasonal Fruit Danish"
+          >
+          <div class="card-price">$4.50</div>
+          <div class="card-overlay">
+            <div class="card-name">Seasonal Danish</div>
+            <div class="card-note">Rotates with the market</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─────────────────────────────────────────────── -->
+  <section class="about" id="about">
+    <div class="about-visual">
+      <img
+        src="https://picsum.photos/seed/bakeryworkshop/800/700"
+        alt="Inside our bakery"
+        loading="lazy"
+      >
+    </div>
+
+    <div class="about-text">
+      <span class="eyebrow">Our Story</span>
+      <h2 class="about-headline fade-up">A bakery built on patience and deep craft</h2>
+
+      <p class="about-body fade-up delay-1">
+        At Babapoom, we believe great bread can't be manufactured — it has to be coaxed. Our bakers arrive before dawn, tending to doughs that have been quietly fermenting overnight while the city sleeps.
+      </p>
+
+      <blockquote class="pullquote fade-up delay-2">
+        "Good bread is the most fundamentally satisfying of all foods — and good bread with fresh butter is the greatest of feasts."
+      </blockquote>
+
+      <p class="about-body fade-up delay-3">
+        Every loaf begins with heritage wheat, water, salt, and a starter that's over six years old. Nothing is added that nature didn't intend. The fermentation does the talking — developing complexity, nutrition, and a depth of flavor that industrial baking simply cannot replicate.
+      </p>
+
+      <a href="#" class="btn-dark fade-up delay-4" style="margin-top: 2rem; width: fit-content;">
+        Meet our bakers
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── PROCESS ───────────────────────────────────────────── -->
+  <section class="process">
+    <div class="process-head">
+      <div>
+        <span class="eyebrow" style="color: var(--peach);">How We Bake</span>
+        <h2 class="process-headline fade-up">
+          The craft behind<br>every <em>single loaf.</em>
+        </h2>
+      </div>
+      <p class="process-intro fade-up delay-1">
+        There are no shortcuts here. Each step in our process exists for a reason, and each reason shows up in the flavour of what you take home.
+      </p>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-step fade-up">
+        <div class="step-number">01</div>
+        <div class="step-title">Source &amp; Mill</div>
+        <p class="step-desc">Heritage wheat varieties from local farms. Stone-milled fresh for each batch — maximum nutrition, maximum flavour.</p>
+      </div>
+      <div class="process-step fade-up delay-1">
+        <div class="step-number">02</div>
+        <div class="step-title">Slow Ferment</div>
+        <p class="step-desc">Our sourdough starters are over 6 years old. Doughs ferment for 18–36 hours minimum, cold-proofed overnight.</p>
+      </div>
+      <div class="process-step fade-up delay-2">
+        <div class="step-number">03</div>
+        <div class="step-title">Shape by Hand</div>
+        <p class="step-desc">Each loaf is shaped by a baker's hands. No dividers, no moulders — just practiced touch and full attention.</p>
+      </div>
+      <div class="process-step fade-up delay-3">
+        <div class="step-number">04</div>
+        <div class="step-title">Stone Deck Bake</div>
+        <p class="step-desc">480°F deck ovens. Steam injection in the first minutes creates that lacquer-dark crust and the signature bloom.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ──────────────────────────────────────── -->
+  <section class="testimonials">
+    <div class="testimonials-header fade-up">
+      <div>
+        <span class="eyebrow">What People Say</span>
+        <h2 class="testimonials-headline">Loved by our community</h2>
+      </div>
+      <div class="reviews-count">
+        <span>4.9</span>
+        from 620+ reviews
+      </div>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="t-card fade-up">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"The sourdough here completely rewired what I thought bread could taste like. I pick up a loaf every Saturday without fail."</p>
+        <div class="t-author">
+          <div class="t-avatar">
+            <img src="https://picsum.photos/seed/portraitwoman1/80/80" alt="">
+          </div>
+          <div>
+            <div class="t-name">Sarah K.</div>
+            <div class="t-tag">Regular customer · 2 years</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card fade-up delay-1">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"Best croissant I've had outside of Paris. Flaky all the way through, intensely buttery, and they warm it perfectly."</p>
+        <div class="t-author">
+          <div class="t-avatar">
+            <img src="https://picsum.photos/seed/portraitman2/80/80" alt="">
+          </div>
+          <div>
+            <div class="t-name">Marcus T.</div>
+            <div class="t-tag">Food writer</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card fade-up delay-2">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"Babapoom is our family's Sunday morning ritual. Kids love the cinnamon swirls. Adults love everything on the shelf."</p>
+        <div class="t-author">
+          <div class="t-avatar">
+            <img src="https://picsum.photos/seed/portraitfamily3/80/80" alt="">
+          </div>
+          <div>
+            <div class="t-name">The Chen Family</div>
+            <div class="t-tag">Weekend regulars</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── VISIT CTA ─────────────────────────────────────────── -->
+  <section class="visit" id="visit">
+    <div class="visit-img">
+      <img
+        src="https://picsum.photos/seed/bakerymorningleight/1400/800"
+        alt="Our bakery at opening time"
+        loading="lazy"
+      >
+    </div>
+
+    <div class="visit-content">
+      <span class="eyebrow visit-eyebrow">Come Find Us</span>
+      <h2 class="visit-headline fade-up">
+        Fresh from the oven,<br><em>every morning.</em>
+      </h2>
+      <p class="visit-sub fade-up delay-1">
+        Walk in before 9am and the whole space smells of caramelised crust and warm butter. Pre-order online for guaranteed loaves — some sell out by 10.
+      </p>
+
+      <div class="visit-btns fade-up delay-2">
+        <a href="#" class="btn-cream">Order for Pickup</a>
+        <a href="#" class="btn-ghost">Get Directions</a>
+      </div>
+
+      <div class="visit-info fade-up delay-3">
+        <div>
+          <div class="info-item-label">Hours</div>
+          <div class="info-item-val">Mon–Fri · 7am – 6pm<br>Sat–Sun · 7am – 3pm</div>
+        </div>
+        <div>
+          <div class="info-item-label">Address</div>
+          <div class="info-item-val">42 Grain Lane<br>The Neighbourhood</div>
+        </div>
+        <div>
+          <div class="info-item-label">Order Ahead</div>
+          <div class="info-item-val">hello@babapoom.com<br>or order online</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────── -->
+  <footer id="contact">
+    <div class="footer-top">
+      <div>
+        <a href="#" class="footer-logo">Baba<em>poom</em></a>
+        <p class="footer-tagline">A modern bakery where ancient craft meets contemporary taste — baking from the heart, every day.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Instagram">IG</a>
+          <a href="#" class="social-btn" aria-label="Facebook">FB</a>
+          <a href="#" class="social-btn" aria-label="TikTok">TK</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Menu</h5>
+        <ul>
+          <li><a href="#">Breads</a></li>
+          <li><a href="#">Pastries</a></li>
+          <li><a href="#">Seasonal</a></li>
+          <li><a href="#">Specialty Orders</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Visit</h5>
+        <ul>
+          <li><a href="#">Hours &amp; Location</a></li>
+          <li><a href="#">Wholesale</a></li>
+          <li><a href="#">Events</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Newsletter</a></li>
+          <li><a href="#">Press &amp; Media</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2024 Babapoom Bakery. All rights reserved.</span>
+      <span class="footer-love">Made with flour, water, salt &amp; love.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll-triggered fade-up animations
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
+
+    // Nav shadow on scroll
+    const nav = document.getElementById('site-nav');
+    window.addEventListener('scroll', () => {
+      nav.style.boxShadow = window.scrollY > 30
+        ? '0 1px 24px rgba(38, 19, 6, 0.08)'
+        : 'none';
+    }, { passive: true });
+  </script>
+</body>
+</html>
